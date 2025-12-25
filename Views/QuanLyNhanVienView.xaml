@@ -1,0 +1,93 @@
+<UserControl x:Class="QLCafe.Views.QuanLyNhanVienView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="15" Background="{StaticResource BackgroundColor}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" 
+               Background="{StaticResource CardColor}" 
+               CornerRadius="10" 
+               Padding="20" 
+               Margin="0,0,0,15"
+               BorderThickness="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="QUẢN LÝ NHÂN VIÊN" 
+                              FontSize="26" FontWeight="Bold"
+                              Foreground="{StaticResource PrimaryColor}"/>
+                    <TextBlock Text="Quản lý thông tin và phân quyền nhân viên" 
+                              FontSize="14" 
+                              Foreground="#7F8C8D"
+                              Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <Button Content="➕ Thêm nhân viên" 
+                       Name="BtnThem" 
+                       Click="BtnThem_Click"
+                       Grid.Column="1"
+                       Background="{StaticResource SuccessColor}" 
+                       Foreground="White" 
+                       FontSize="15"
+                       Padding="20,10"
+                       Height="42"
+                       BorderThickness="0"/>
+            </Grid>
+        </Border>
+
+        <!-- DataGrid -->
+        <Border Grid.Row="1" 
+               Background="{StaticResource CardColor}" 
+               CornerRadius="10" 
+               Padding="15"
+               BorderThickness="0">
+            <DataGrid Name="DgNhanVien" 
+                     AutoGenerateColumns="False" 
+                     IsReadOnly="True"
+                     HeadersVisibility="Column"
+                     BorderThickness="1"
+                     BorderBrush="{StaticResource BorderColor}"
+                     GridLinesVisibility="Horizontal"
+                     RowHeaderWidth="0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Họ tên" Binding="{Binding HoTen}" Width="*"/>
+                    <DataGridTextColumn Header="Tài khoản" Binding="{Binding TaiKhoan}" Width="150"/>
+                    <DataGridTextColumn Header="Vai trò" Binding="{Binding VaiTro, Converter={StaticResource VaiTroConverter}}" Width="120"/>
+                    <DataGridTextColumn Header="Điện thoại" Binding="{Binding DienThoai}" Width="120"/>
+                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
+                    <DataGridTextColumn Header="Trạng thái" Binding="{Binding TrangThai, Converter={StaticResource TrangThaiNVConverter}}" Width="120"/>
+                    <DataGridTemplateColumn Width="Auto" Header="Thao tác">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="5,0">
+                                    <Button Content="✏️" 
+                                           Tag="{Binding Id}" 
+                                           Click="BtnSua_Click" 
+                                           Style="{StaticResource IconButtonStyle}"
+                                           Background="#3498DB" 
+                                           Foreground="White"
+                                           ToolTip="Sửa"/>
+                                    <Button Content="🗑️" 
+                                           Tag="{Binding Id}" 
+                                           Click="BtnXoa_Click" 
+                                           Style="{StaticResource IconButtonStyle}"
+                                           Background="{StaticResource DangerColor}" 
+                                           Foreground="White"
+                                           ToolTip="Xóa"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QLCafe", "QLCafe.csproj", "{A5E4C8AF-9B0E-875E-9F21-9D9FFA4345AE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A5E4C8AF-9B0E-875E-9F21-9D9FFA4345AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A5E4C8AF-9B0E-875E-9F21-9D9FFA4345AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A5E4C8AF-9B0E-875E-9F21-9D9FFA4345AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A5E4C8AF-9B0E-875E-9F21-9D9FFA4345AE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9AC22562-2126-4755-BBBC-3EB49FE1A2D4}
+	EndGlobalSection
+EndGlobal

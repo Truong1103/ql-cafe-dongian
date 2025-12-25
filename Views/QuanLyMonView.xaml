@@ -1,0 +1,156 @@
+<UserControl x:Class="QLCafe.Views.QuanLyMonView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="15" Background="{StaticResource BackgroundColor}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" 
+                Background="{StaticResource CardColor}" 
+                CornerRadius="10" 
+                Padding="20" 
+                Margin="0,0,0,15"
+                BorderThickness="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="QUẢN LÝ MÓN ĂN - THỨC UỐNG" 
+                              FontSize="26" FontWeight="Bold"
+                              Foreground="{StaticResource PrimaryColor}"/>
+                    <TextBlock Text="Quản lý menu món ăn và thức uống" 
+                              FontSize="14" 
+                              Foreground="#7F8C8D"
+                              Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ComboBox Name="CmbLoaiMon" 
+                             Width="180" 
+                             Height="40"
+                             Margin="0,0,10,0" 
+                             SelectionChanged="CmbLoaiMon_SelectionChanged"
+                             FontSize="14"/>
+                    <TextBox Name="TxtTimKiem" 
+                            Width="280" 
+                            Height="40"
+                            Margin="0,0,10,0" 
+                            TextChanged="TxtTimKiem_TextChanged"
+                            FontSize="14"
+                            Tag="🔍 Tìm kiếm theo tên..."/>
+                    <Button Content="➕ Thêm món" 
+                           Name="BtnThem" 
+                           Click="BtnThem_Click"
+                           Background="{StaticResource SuccessColor}" 
+                           Foreground="White" 
+                           FontSize="15"
+                           Padding="20,10"
+                           Height="40"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Menu Grid -->
+        <ScrollViewer Grid.Row="1" 
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl Name="ItemsControlMonAn">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="4" Margin="5"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}"
+                               Background="{StaticResource CardColor}">
+                            <StackPanel>
+                                <!-- Image -->
+                                <Border Height="180" 
+                                       Background="#F8F9FA" 
+                                       Margin="0,0,0,12"
+                                       CornerRadius="8"
+                                       BorderThickness="1"
+                                       BorderBrush="{StaticResource BorderColor}">
+                                    <Grid>
+                                        <Image Source="{Binding HinhAnh}" 
+                                               Stretch="UniformToFill">
+                                            <Image.Style>
+                                                <Style TargetType="Image">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding HinhAnh}" Value="">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Image.Style>
+                                        </Image>
+                                        <TextBlock Text="📷 Không có hình ảnh" 
+                                                  HorizontalAlignment="Center" 
+                                                  VerticalAlignment="Center"
+                                                  Foreground="#95A5A6"
+                                                  FontSize="12"
+                                                  Visibility="{Binding HinhAnh, Converter={StaticResource EmptyToVisibilityConverter}}"/>
+                                    </Grid>
+                                </Border>
+                                
+                                <!-- Info -->
+                                <TextBlock Text="{Binding TenMon}" 
+                                          FontWeight="Bold" 
+                                          FontSize="16" 
+                                          TextWrapping="Wrap"
+                                          Margin="0,0,0,6"
+                                          Foreground="{StaticResource PrimaryColor}"/>
+                                <TextBlock Text="{Binding TenLoaiMon}" 
+                                          Foreground="#7F8C8D" 
+                                          FontSize="13"
+                                          Margin="0,0,0,8"/>
+                                <TextBlock Text="{Binding GiaBan, StringFormat='{}{0:N0} đ'}" 
+                                          Foreground="{StaticResource AccentColor}" 
+                                          FontWeight="Bold" 
+                                          FontSize="18"
+                                          Margin="0,0,0,12"/>
+                                
+                                <!-- Actions -->
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,8">
+                                    <Button Content="✏️" 
+                                           Tag="{Binding Id}" 
+                                           Click="BtnSua_Click"
+                                           Style="{StaticResource IconButtonStyle}"
+                                           Background="#3498DB" 
+                                           Foreground="White"
+                                           ToolTip="Sửa món"/>
+                                    <Button Content="🗑️" 
+                                           Tag="{Binding Id}" 
+                                           Click="BtnXoa_Click"
+                                           Style="{StaticResource IconButtonStyle}"
+                                           Background="{StaticResource DangerColor}" 
+                                           Foreground="White"
+                                           ToolTip="Xóa món"/>
+                                </StackPanel>
+                                
+                                <!-- Status Badge -->
+                                <Border Background="{Binding TrangThai, Converter={StaticResource TrangThaiToColorConverter}}" 
+                                       CornerRadius="6" 
+                                       Padding="8,4" 
+                                       HorizontalAlignment="Stretch">
+                                    <TextBlock Text="{Binding TrangThai, Converter={StaticResource TrangThaiToTextConverter}}" 
+                                              Foreground="White" 
+                                              HorizontalAlignment="Center" 
+                                              FontSize="11"
+                                              FontWeight="SemiBold"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

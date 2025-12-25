@@ -1,0 +1,51 @@
+<UserControl x:Class="QLCafe.Views.QuanLyLoaiMonView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="QUẢN LÝ LOẠI MÓN" 
+                      FontSize="24" FontWeight="Bold"
+                      VerticalAlignment="Center"/>
+
+            <Button Content="➕ Thêm loại món" Name="BtnThem" Click="BtnThem_Click"
+                    Grid.Column="1"
+                    Background="{StaticResource SuccessColor}" Foreground="White" Margin="5"/>
+        </Grid>
+
+        <!-- DataGrid -->
+        <DataGrid Name="DgLoaiMon" 
+                 Grid.Row="1" 
+                 AutoGenerateColumns="False" 
+                 IsReadOnly="True"
+                 HeadersVisibility="Column">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Tên loại" Binding="{Binding TenLoai}" Width="*"/>
+                <DataGridTextColumn Header="Mô tả" Binding="{Binding MoTa}" Width="2*"/>
+                <DataGridTemplateColumn Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="✏️" Tag="{Binding Id}" Click="BtnSua_Click" 
+                                       Width="40" Height="30" Margin="2" Background="#3498DB" Foreground="White"/>
+                                <Button Content="🗑️" Tag="{Binding Id}" Click="BtnXoa_Click" 
+                                       Width="40" Height="30" Margin="2" Background="{StaticResource DangerColor}" Foreground="White"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
+

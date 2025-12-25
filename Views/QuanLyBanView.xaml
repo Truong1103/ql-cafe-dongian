@@ -1,0 +1,102 @@
+<UserControl x:Class="QLCafe.Views.QuanLyBanView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="15" Background="{StaticResource BackgroundColor}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" 
+               Background="{StaticResource CardColor}" 
+               CornerRadius="10" 
+               Padding="20" 
+               Margin="0,0,0,15"
+               BorderThickness="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="QUẢN LÝ BÀN" 
+                              FontSize="26" FontWeight="Bold"
+                              Foreground="{StaticResource PrimaryColor}"/>
+                    <TextBlock Text="Quản lý thông tin và trạng thái bàn" 
+                              FontSize="14" 
+                              Foreground="#7F8C8D"
+                              Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <Button Content="➕ Thêm bàn" 
+                       Name="BtnThem" 
+                       Click="BtnThem_Click"
+                       Grid.Column="1"
+                       Background="{StaticResource SuccessColor}" 
+                       Foreground="White" 
+                       FontSize="15"
+                       Padding="20,10"
+                       Height="42"
+                       BorderThickness="0"/>
+            </Grid>
+        </Border>
+
+        <!-- Tables Grid -->
+        <ScrollViewer Grid.Row="1" 
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl Name="ItemsControlBan">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="4" Margin="8"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{Binding TrangThai, Converter={StaticResource TrangThaiBanToColorConverter}}" 
+                               CornerRadius="12" 
+                               Padding="25" 
+                               Margin="8"
+                               BorderThickness="0">
+                            <StackPanel>
+                                <TextBlock Text="{Binding TenBan}" 
+                                          FontSize="28" FontWeight="Bold" 
+                                          Foreground="White"
+                                          HorizontalAlignment="Center"
+                                          Margin="0,0,0,12"/>
+                                <TextBlock Text="{Binding TrangThai, Converter={StaticResource TrangThaiBanToTextConverter}}" 
+                                          FontSize="15" 
+                                          Foreground="White"
+                                          HorizontalAlignment="Center"
+                                          Margin="0,0,0,8"/>
+                                <TextBlock Text="{Binding SoGhe, StringFormat='{}{0} ghế'}" 
+                                          FontSize="13" 
+                                          Foreground="White"
+                                          HorizontalAlignment="Center"
+                                          Margin="0,0,0,20"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Button Content="✏️" 
+                                           Tag="{Binding Id}" 
+                                           Click="BtnSua_Click"
+                                           Style="{StaticResource IconButtonStyle}"
+                                           Background="#3498DB" 
+                                           Foreground="White"
+                                           ToolTip="Sửa bàn"/>
+                                    <Button Content="🗑️" 
+                                           Tag="{Binding Id}" 
+                                           Click="BtnXoa_Click"
+                                           Style="{StaticResource IconButtonStyle}"
+                                           Background="{StaticResource DangerColor}" 
+                                           Foreground="White"
+                                           ToolTip="Xóa bàn"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

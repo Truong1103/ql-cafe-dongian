@@ -1,0 +1,153 @@
+<Window x:Class="QLCafe.Views.NhanVienDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Thông tin nhân viên" Height="600" Width="550"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        MinWidth="500" MinHeight="580">
+    <Grid Margin="30" Background="{StaticResource BackgroundColor}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Họ tên" 
+                  Grid.Row="0" 
+                  Margin="0,0,0,8" 
+                  FontSize="14" 
+                  FontWeight="SemiBold"
+                  Foreground="#34495E"/>
+        <TextBox Name="TxtHoTen" 
+                Grid.Row="1" 
+                Margin="0,0,0,20" 
+                FontSize="14" 
+                Padding="12,10" 
+                Height="42"/>
+
+        <TextBlock Text="Tài khoản" 
+                  Grid.Row="2" 
+                  Margin="0,0,0,8" 
+                  FontSize="14" 
+                  FontWeight="SemiBold"
+                  Foreground="#34495E"/>
+        <TextBox Name="TxtTaiKhoan" 
+                Grid.Row="3" 
+                Margin="0,0,0,20" 
+                FontSize="14" 
+                Padding="12,10" 
+                Height="42"/>
+
+        <TextBlock Text="Mật khẩu" 
+                  Grid.Row="4" 
+                  Margin="0,0,0,8" 
+                  FontSize="14" 
+                  FontWeight="SemiBold"
+                  Foreground="#34495E"/>
+        <PasswordBox Name="TxtMatKhau" 
+                    Grid.Row="5" 
+                    Margin="0,0,0,20" 
+                    FontSize="14" 
+                    Padding="12,10" 
+                    Height="42"/>
+
+        <TextBlock Text="Vai trò" 
+                  Grid.Row="6" 
+                  Margin="0,0,0,8" 
+                  FontSize="14" 
+                  FontWeight="SemiBold"
+                  Foreground="#34495E"/>
+        <ComboBox Name="CmbVaiTro" 
+                 Grid.Row="7" 
+                 Margin="0,0,0,20" 
+                 FontSize="14" 
+                 Padding="12,10" 
+                 Height="42">
+            <ComboBoxItem Content="Nhân viên" Tag="nhan_vien"/>
+            <ComboBoxItem Content="Quản lý" Tag="quan_ly"/>
+        </ComboBox>
+
+        <TextBlock Text="Điện thoại" 
+                  Grid.Row="8" 
+                  Margin="0,0,0,8" 
+                  FontSize="14" 
+                  FontWeight="SemiBold"
+                  Foreground="#34495E"/>
+        <TextBox Name="TxtDienThoai" 
+                Grid.Row="9" 
+                Margin="0,0,0,20" 
+                FontSize="14" 
+                Padding="12,10" 
+                Height="42"/>
+
+        <TextBlock Text="Email" 
+                  Grid.Row="10" 
+                  Margin="0,0,0,8" 
+                  FontSize="14" 
+                  FontWeight="SemiBold"
+                  Foreground="#34495E"/>
+        <TextBox Name="TxtEmail" 
+                Grid.Row="11" 
+                Margin="0,0,0,20" 
+                FontSize="14" 
+                Padding="12,10" 
+                Height="42"/>
+
+        <TextBlock Text="Trạng thái" 
+                  Grid.Row="12" 
+                  Margin="0,0,0,8" 
+                  FontSize="14" 
+                  FontWeight="SemiBold"
+                  Foreground="#34495E"/>
+        <ComboBox Name="CmbTrangThai" 
+                 Grid.Row="13" 
+                 Margin="0,0,0,30" 
+                 FontSize="14" 
+                 Padding="12,10" 
+                 Height="42">
+            <ComboBoxItem Content="Đang làm" Tag="dang_lam"/>
+            <ComboBoxItem Content="Nghỉ việc" Tag="nghi_viec"/>
+        </ComboBox>
+
+        <StackPanel Grid.Row="15" 
+                   Orientation="Horizontal" 
+                   HorizontalAlignment="Right" 
+                   Margin="0,0,0,0">
+            <Button Content="Hủy" 
+                   Name="BtnHuy" 
+                   Click="BtnHuy_Click" 
+                   Width="110" 
+                   Height="42"
+                   Margin="0,0,10,0" 
+                   Background="#95A5A6" 
+                   Foreground="White"
+                   FontSize="14"
+                   FontWeight="SemiBold"
+                   BorderThickness="0"/>
+            <Button Content="Lưu" 
+                   Name="BtnLuu" 
+                   Click="BtnLuu_Click" 
+                   Width="110" 
+                   Height="42"
+                   Margin="0,0,0,0" 
+                   Background="{StaticResource SuccessColor}" 
+                   Foreground="White"
+                   FontSize="14"
+                   FontWeight="SemiBold"
+                   BorderThickness="0"/>
+        </StackPanel>
+    </Grid>
+</Window>

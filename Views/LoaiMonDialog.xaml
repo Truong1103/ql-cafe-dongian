@@ -1,0 +1,75 @@
+<Window x:Class="QLCafe.Views.LoaiMonDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Thông tin loại món" Height="350" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        MinWidth="450" MinHeight="320">
+    <Grid Margin="30" Background="{StaticResource BackgroundColor}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Tên loại" 
+                  Grid.Row="0" 
+                  Margin="0,0,0,10" 
+                  FontSize="14" 
+                  FontWeight="SemiBold"
+                  Foreground="#34495E"/>
+        <TextBox Name="TxtTenLoai" 
+                Grid.Row="1" 
+                Margin="0,0,0,25" 
+                FontSize="14" 
+                Padding="12,10" 
+                Height="42"/>
+
+        <TextBlock Text="Mô tả" 
+                  Grid.Row="2" 
+                  Margin="0,0,0,10" 
+                  FontSize="14" 
+                  FontWeight="SemiBold"
+                  Foreground="#34495E"/>
+        <TextBox Name="TxtMoTa" 
+                Grid.Row="3" 
+                TextWrapping="Wrap" 
+                AcceptsReturn="True"
+                VerticalScrollBarVisibility="Auto"
+                Height="100"
+                Margin="0,0,0,35" 
+                FontSize="14" 
+                Padding="12,10"/>
+
+        <StackPanel Grid.Row="5" 
+                   Orientation="Horizontal" 
+                   HorizontalAlignment="Right" 
+                   Margin="0,0,0,0">
+            <Button Content="Hủy" 
+                   Name="BtnHuy" 
+                   Click="BtnHuy_Click" 
+                   Width="110" 
+                   Height="42"
+                   Margin="0,0,10,0" 
+                   Background="#95A5A6" 
+                   Foreground="White"
+                   FontSize="14"
+                   FontWeight="SemiBold"
+                   BorderThickness="0"/>
+            <Button Content="Lưu" 
+                   Name="BtnLuu" 
+                   Click="BtnLuu_Click" 
+                   Width="110" 
+                   Height="42"
+                   Margin="0,0,0,0" 
+                   Background="{StaticResource SuccessColor}" 
+                   Foreground="White"
+                   FontSize="14"
+                   FontWeight="SemiBold"
+                   BorderThickness="0"/>
+        </StackPanel>
+    </Grid>
+</Window>
